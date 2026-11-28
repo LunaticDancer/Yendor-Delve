@@ -100,7 +100,7 @@ Enemy InitEnemyData(ENEMY_ID id)
             (CreatureStats){
                 .baseStats = (CreatureBaseStats){
                     .name = "Black Dragon",
-                    .tileset = TL_BIG_COMMUNITY,
+                    .tileset = TL_BIG_JTAD,
                     .tileLookupPosition = (Vector2){6,0},
                     .color = darkgray,
 
@@ -131,7 +131,7 @@ Enemy InitEnemyData(ENEMY_ID id)
                 .abilityCount = 5,
             },
             TG_WEIGHTED_RANDOM,
-            AB_WAIT,
+            AB_BLACK_DRAGON_VITALITY_SAP,
             "\0",
             false,
         };
@@ -227,7 +227,7 @@ Enemy InitEnemyData(ENEMY_ID id)
             (CreatureStats){
                 .baseStats = (CreatureBaseStats){
                     .name = "Green Dragon",
-                    .tileset = TL_BIG_COMMUNITY,
+                    .tileset = TL_BIG_JTAD,
                     .tileLookupPosition = (Vector2){2,0},
                     .color = green,
 
@@ -269,7 +269,7 @@ Enemy InitEnemyData(ENEMY_ID id)
             (CreatureStats){
                 .baseStats = (CreatureBaseStats){
                     .name = "Choir",
-                    .tileset = TL_BIG_COMMUNITY,
+                    .tileset = TL_BIG_JTAD,
                     .tileLookupPosition = (Vector2){3,0},
                     .color = orange,
 
@@ -310,7 +310,7 @@ Enemy InitEnemyData(ENEMY_ID id)
             (CreatureStats){
                 .baseStats = (CreatureBaseStats){
                     .name = "Choir",
-                    .tileset = TL_BIG_COMMUNITY,
+                    .tileset = TL_BIG_JTAD,
                     .tileLookupPosition = (Vector2){5,0},
                     .color = orange,
 
@@ -351,7 +351,7 @@ Enemy InitEnemyData(ENEMY_ID id)
             (CreatureStats){
                 .baseStats = (CreatureBaseStats){
                     .name = "Choir",
-                    .tileset = TL_BIG_COMMUNITY,
+                    .tileset = TL_BIG_JTAD,
                     .tileLookupPosition = (Vector2){4,0},
                     .color = orange,
 
@@ -540,11 +540,11 @@ Enemy InitEnemyData(ENEMY_ID id)
                 .itemStats = CreateEmptyStatBonuses(),
                 .temporaryStats = {},
                 .lingeringEffects = {},
-                .abilities = InitAbilities((ABILITY[]){AB_BLOFAEMYS_INSPIRE,AB_BLOFAEMYS_HASTE,AB_BLOFAEMYS_MOCK,AB_WAIT}, 4),
-                .abilityCount = 4,
+                .abilities = InitAbilities((ABILITY[]){AB_BLOFAEMYS_INSPIRE,AB_BLOFAEMYS_HASTE,AB_BLOFAEMYS_MOCK,AB_BLOFAEMYS_HARVEST,AB_WAIT}, 5),
+                .abilityCount = 5,
             },
             TG_WEIGHTED_RANDOM,
-            AB_WAIT,
+            AB_BLOFAEMYS_HARVEST,
             "\0",
             false,
         };
