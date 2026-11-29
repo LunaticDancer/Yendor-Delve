@@ -327,6 +327,35 @@ Palette_Values get_palette(int palette_index)
         CLITERAL(Color){249,255,168,255},//RAYWHITE
     };break;
 
+    case CS_ELDRITCH_DREAMER:
+    return (Palette_Values){
+        CLITERAL(Color){160,146,181,255},// LIGHTGRAY,
+        CLITERAL(Color){64,83,121,255},// GRAY,
+        CLITERAL(Color){36,55,60,255},// DARKGRAY,
+        CLITERAL(Color){255,165,31,255},// YELLOW,
+        CLITERAL(Color){255,110,0,255},// GOLD,
+        CLITERAL(Color){255,87,117,255},// ORANGE,
+        CLITERAL(Color){255,170,240,255},//PINK,
+        CLITERAL(Color){255,0,127,255},// RED,
+        CLITERAL(Color){197,0,122,255},// MAROON,
+        CLITERAL(Color){0,201,138,255},//GREEN,
+        CLITERAL(Color){0,255,157,255},//LIME,
+        CLITERAL(Color){0,163,130,255},//DARKGREEN,
+        CLITERAL(Color){142,220,190,255},//SKYBLUE,
+        CLITERAL(Color){77,154,130,255},//BLUE,
+        CLITERAL(Color){54,113,100,255},//DARKBLUE,
+        CLITERAL(Color){207,0,161,255},//PURPLE,
+        CLITERAL(Color){250,47,175,255},//VIOLET,
+        CLITERAL(Color){160,0,147,255},//DARKPURPLE,
+        CLITERAL(Color){255,214,148,255},//BEIGE,
+        CLITERAL(Color){237,166,48,255},//BROWN,
+        CLITERAL(Color){214,113,0,255},//DARKBROWN,
+        CLITERAL(Color){255,255,255,255},// WHITE,
+        CLITERAL(Color){0,0,0,255},// BLACK,
+        CLITERAL(Color){255,118,204,255},//MAGENTA,
+        CLITERAL(Color){255,248,217,255},//RAYWHITE
+    };break;
+
     default: // DEFAULT
     return (Palette_Values){
         LIGHTGRAY,
