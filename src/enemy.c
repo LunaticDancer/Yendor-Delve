@@ -1372,7 +1372,7 @@ Enemy InitEnemyData(ENEMY_ID id)
                     .currentStamina = 700,
                     .stamina = 700,
                     .staminaRegen = 120,
-                    .speed = 100,
+                    .speed = 180,
                     .defense = 260,
                     .armor = 20,
                     .poise = 300,
