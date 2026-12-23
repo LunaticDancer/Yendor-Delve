@@ -1684,6 +1684,24 @@ char *GetAbilityDescription(ABILITY id, CreatureStats *caster)
         result = CombineStrings(result, strnum);
         result = CombineStrings(result, " (100 + 150% Mastery) moments to all enemies.");
         return result;
+    case AB_MSAGE_STALWART:
+        sprintf(strnum, "%.0f", (60 + (GET_SCALING(caster, speed) * 0.2))* CalculateEffectAmplification(caster, true));
+        result = CombineStrings("Give all other allies ", strnum);
+        result = CombineStrings(result, strnum);
+        result = CombineStrings(result, " (60 + 20% Speed) Armor until next turn.");
+        return result;
+    case AB_MSAGE_PUNISH:
+        sprintf(strnum, "%.0f", ((30 + GET_SCALING(caster, mastery) * 0.5)) * GetDamageMult(caster) * CalculateEffectAmplification(caster, true));
+        damage = ((30 + GET_SCALING(caster, mastery) * 0.5)) * GetDamageMult(caster) * CalculateEffectAmplification(caster, true);
+        ShowEnemyDamageOverlays(damage, false); // this doesn't take into account the multihit but Gorlak flurry doesn't have damage previews so I'm not suuuure how that'd be handled
+        result = CombineStrings("Double the target's Pain. Deal ", strnum);
+        result = CombineStrings(result, " (30 + 50% Mastery) damage 2 times.");
+        return result;
+    case AB_MSAGE_REINFORCEMENTS:
+        sprintf(strnum, "%.0f", (GET_SCALING(caster, mastery)) * CalculateEffectAmplification(caster, true));
+        result = CombineStrings("Create a Manrat. Give it ", strnum);
+        result = CombineStrings(result, " (100% Mastery) Mastery.");
+        return result;
     default:
         return "Ability description missing, oopsie!";
     }
@@ -4162,6 +4180,71 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
             ApplyStatusEffect(targets[i], SE_CONFUSION, trapperHazeConfusion,false);
         }
         caster->encounterStats.speed += primaryEffectValue;
+        break;
+    case AB_MSAGE_STALWART:
+        primaryEffectValue = (60 + (GET_SCALING(caster, speed) * 0.2))* CalculateEffectAmplification(caster, true);
+        sprintf(strnum, "%d", primaryEffectValue);
+        message = CombineStrings((*caster).baseStats.name, " gives a rousing speech, giving all its other allies ");
+        message = CombineStrings(message, strnum);
+        message = CombineStrings(message, " Armor until its next turn.");
+        AddMessageToFeed(message);
+        for (int i = 0; i < numberOfTargets; i++)
+        {
+            AddCreatureToFlicker(targets[i]);
+            if(targets[i] != caster)
+            {
+            StatBonuses stall = CreateEmptyStatBonuses();
+            stall.armor = primaryEffectValue;
+            StatDebuff stallBuff = (StatDebuff){CalculateNextTurnTicks(caster), stall};
+            ApplyStatDebuff(targets[i], stallBuff);
+            }
+        }
+        break;
+    case AB_MSAGE_PUNISH:
+        primaryEffectValue = (30 + GET_SCALING(caster, mastery) * 0.5) * GetDamageMult(caster) * CalculateEffectAmplification(caster, true);
+        int painCount = targets[0]->statusEffects[SE_PAIN];
+        message = CombineStrings((*caster).baseStats.name, " wrathfully strikes ");
+        message = CombineStrings(message, targets[0]->baseStats.name);
+        message = CombineStrings(message, " with its staff, applying ");
+        sprintf(strnum, "%d", painCount);
+        message = CombineStrings(message, strnum);
+        message = CombineStrings(message, " Pain and dealing ");
+        sprintf(strnum, "%d", CalculateDamage(primaryEffectValue, targets[0]));
+        message = CombineStrings(message, strnum);
+        message = CombineStrings(message, " damage twice.");
+        AddMessageToFeed(message);
+        AddCreatureToFlicker(targets[0]);
+        ApplyStatusEffect(targets[0], SE_PAIN, painCount,false);
+        DealDamage(primaryEffectValue, targets[0], false, caster);
+        DealDamage(primaryEffectValue, targets[0], false, caster);
+        break;
+    case AB_MSAGE_REINFORCEMENTS:
+        primaryEffectValue = (strnum, "%.0f", (GET_SCALING(caster, mastery)) * CalculateEffectAmplification(caster, true));
+        bool hasSummonedRAT;
+        for(int i = 0; i < 3; i++)
+            {
+                if(appState.stateData.gameState.stateData.battleState.enemies[i].stats.baseStats.currentHealth > 0) continue;
+
+                appState.stateData.gameState.stateData.battleState.enemies[i] = InitEnemyData(EN_MANRAT);
+                LingeringEffect le;
+                le.effectId = LE_ONDTH_MANRAT;
+                le.isPermanent = true;
+                ApplyLingeringEffect(&appState.stateData.gameState.stateData.battleState.enemies[i].stats, le);
+                message = CombineStrings((*caster).baseStats.name, " is joined by an additional Manrat, who gets ");
+                sprintf(strnum, "%d", primaryEffectValue);
+                message = CombineStrings(message, strnum);
+                message = CombineStrings(message, " Mastery.");
+                AddCreatureToFlicker(&appState.stateData.gameState.stateData.battleState.enemies[i].stats);
+                AddMessageToFeed(message);
+                appState.stateData.gameState.stateData.battleState.enemies[i].stats.encounterStats.mastery += primaryEffectValue;
+                hasSummonedRAT = true;
+                break;
+            }
+            if(!hasSummonedRAT)
+            {
+                message = "More Manrats push towards the frontline. The tunnels are too narrow to accomodate them.";
+                AddMessageToFeed(message);
+            }
         break;
         
     default:
