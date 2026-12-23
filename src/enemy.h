@@ -55,6 +55,7 @@ typedef struct Enemy
     ENEMY_ID enemyId;
     CreatureStats stats;
     TARGETTING_TYPE targettingBehavior;
+    StatBonuses statBonusPerFloor;
     ABILITY lastUsedAbility;
     char* customDeathMessage;
     bool optionalToKill;
@@ -62,5 +63,6 @@ typedef struct Enemy
 
 bool IsEnemyIrrelevant(Enemy e);
 Enemy InitEnemyData(ENEMY_ID id);
+void ApplyPerFloorStatBonuses(Enemy* e, char floor);
 
 #endif

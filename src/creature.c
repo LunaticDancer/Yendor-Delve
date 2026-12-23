@@ -204,7 +204,7 @@ void HandleOnHitEffects(CreatureStats *c, short damage, CreatureStats *caster)
             break;
         case LE_ONHIT_WOLF_BITE:
             primaryValue = c->lingeringEffects[i].storedValue;
-            sprintf(strnum, "%d", primaryValue);
+            sprintf(strnum, "%d", CalculateStatusEffectValue(c, primaryValue, false));
             message = CombineStrings((*c).baseStats.name, "'s bite mark itches, causing ");
             message = CombineStrings(message, strnum);
             message = CombineStrings(message, " Berserk.");
@@ -334,7 +334,12 @@ void HandleOnAttackEffects(CreatureStats *c, short damage, CreatureStats *caster
         switch (caster->lingeringEffects[i].effectId)
         {
             case LE_ONATT_HAMMER_OF_GLORY:
-                AddMessageToFeed("The magical hammer applies 20 Pain through the power of flame and 20 Exhaust through the power of frost.");
+                sprintf(strnum, "%d", CalculateStatusEffectValue(c, 20, false));
+                message = CombineStrings("The magical hammer applies ", strnum);
+                message = CombineStrings(message, " Pain through the power of flame and ");
+                message = CombineStrings(message, strnum);
+                message = CombineStrings(message, " Exhaust through the power of frost.");
+                AddMessageToFeed(message);
                 ApplyStatusEffect(c, SE_PAIN, 20,false);
                 ApplyStatusEffect(c, SE_EXHAUSTION, 20,false);
                 break;
@@ -343,7 +348,10 @@ void HandleOnAttackEffects(CreatureStats *c, short damage, CreatureStats *caster
                 c->baseStats.ticksUntilNextTurn += 100;
                 break;
             case LE_ONATT_MORNINGSTAR:
-                AddMessageToFeed("The spike-covered ball of the Morningstar mauls its target, applying 20 Bleed.");
+                sprintf(strnum, "%d", CalculateStatusEffectValue(c, 20, false));
+                message = CombineStrings("The spike-covered ball of the Morningstar mauls its target, applying ", strnum);
+                message = CombineStrings(message, " Bleed.");
+                AddMessageToFeed(message);
                 ApplyStatusEffect(c, SE_BLEED, 20,false);
                 break;
             case LE_ONATT_WARPICK:
@@ -757,7 +765,12 @@ void EmptyStatusEffects(CreatureStats *_creature)
 void ApplyStatusEffect(CreatureStats* c, STATUS_EFFECT se, short amt, bool ignoreGrit)
 {
     if(c->statusEffects[se] < 0) c->statusEffects[se] = 0;
-    c->statusEffects[se] = (short)MIN(9999.0, c->statusEffects[se] + amt * (ignoreGrit ? 1.0 : 100.0/(100+GET_SCALING(c,poise))));
+    c->statusEffects[se] = MIN(9999.0, c->statusEffects[se] + CalculateStatusEffectValue(c, amt, ignoreGrit));
+}
+
+short CalculateStatusEffectValue(CreatureStats* c, short amt, bool ignoreGrit)
+{
+    return (short)(amt * (ignoreGrit ? 1.0 : 100.0/(100+GET_SCALING(c,poise))));
 }
 
 void ResetTurnClock(CreatureStats *_creature)
@@ -2032,7 +2045,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         message = CombineStrings(message, " with a mass of chaotic flesh, dealing ");
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " damage and applying ");
-        sprintf(strnum, "%d",  folemStrikePain);
+        sprintf(strnum, "%d",  CalculateStatusEffectValue(targets[0], folemStrikePain, false));
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Pain.");
         AddCreatureToFlicker(targets[0]);
@@ -2106,7 +2119,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
             appState.stateData.gameState.stateData.battleState.fleshGolemSkillMask += 8;
         }
         primaryEffectValue = (((GET_SCALING(caster, health) - caster->baseStats.currentHealth) * 0.1)) * CalculateEffectAmplification(caster, true);
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " mauls ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, " with its exposed endoskeleton, applying ");
@@ -2290,7 +2303,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         break;
     case AB_RIPPER_REND:
         primaryEffectValue = (20 + GET_SCALING(caster, mastery) * 0.3) * CalculateEffectAmplification(caster, true);
-        sprintf(strnum, "%d", primaryEffectValue, targets[0]);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " hacks at ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, ", applying ");
@@ -2337,7 +2350,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         }
         primaryEffectValue = (200 + GET_SCALING(caster, mastery) * 1.0) * CalculateEffectAmplification(caster, true);
         short ripperChaseMastery = ((GET_SCALING(targets[0], health) - targets[0]->baseStats.currentHealth) * 0.2);
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " chases ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, " maniacally, applying ");
@@ -2361,7 +2374,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         message = CombineStrings(message, "'s mind with incomprehensible visions of the divine, dealing ");
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " damage and applying ");
-        sprintf(strnum, "%d", cultistMadTouchConfusion);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], cultistMadTouchConfusion, false));
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Confusion.");
         AddMessageToFeed(message);
@@ -2687,7 +2700,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         message = CombineStrings((*caster).baseStats.name, " enters a feverish dance, granting every ally ");
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Stamina and Max Stamina, while applying ");
-        sprintf(strnum, "%d", guideDancePain);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(caster, guideDancePain, false));
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Pain to self.");
         AddMessageToFeed(message);
@@ -2869,7 +2882,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         }
         break;
     case AB_CAT_WIZARD_CURSE_OF_MEEK:
-        targets[0]->encounterStats.mastery -= GET_SCALING(targets[0], mastery);
+        targets[0]->encounterStats.mastery -= GET_SCALING(targets[0], mastery) * 0.8;
         sprintf(strnum, "%d", GET_SCALING(targets[0], mastery));
         message = CombineStrings((*caster).baseStats.name, " renders ");
         message = CombineStrings(message, targets[0]->baseStats.name);
@@ -2893,7 +2906,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         break;
     case AB_CAT_WIZARD_THOUSAND_SCRATCHES:
         primaryEffectValue = GET_SCALING(caster, mastery) * 0.8 * GetDamageMult(caster) * CalculateEffectAmplification(caster, true);
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " scratches ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, " in a flurry, applying ");
@@ -3269,7 +3282,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
             message = CombineStrings(message, ", dealing ");
             message = CombineStrings(message, strnum);
             message = CombineStrings(message, " damage and applying ");
-            sprintf(strnum, "%d", toothgolemStrikePain);
+            sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], toothgolemStrikePain, false));
             message = CombineStrings(message, strnum);
             message = CombineStrings(message, " Pain.");
             AddMessageToFeed(message);
@@ -3304,12 +3317,13 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         break;
     case AB_STEVENANT_SIPHON:
         primaryEffectValue = (10 + GET_SCALING(caster, mastery) * 0.2) * CalculateEffectAmplification(caster, true);
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " siphons ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, "'s life force, applying ");
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Exhaustion and gaining ");
+        sprintf(strnum, "%d", primaryEffectValue);
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Speed.");
         AddMessageToFeed(message);
@@ -3358,7 +3372,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
     case AB_BANDIT_JESTER_MOCK:
         primaryEffectValue = (30 + GET_SCALING(caster, mastery) * 0.6) * CalculateEffectAmplification(caster, true);
         bool jesterMockMimic = false;
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " points at ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, " and says:\n");
@@ -3572,7 +3586,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         break;
     case AB_BANDIT_JESTER_PRANK:
         primaryEffectValue = (40 + GET_SCALING(caster, mastery) * 0.6) * CalculateEffectAmplification(caster, true);
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " pulls a mean practical joke on ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, ", causing ");
@@ -3584,7 +3598,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         break;
     case AB_BANDIT_CUTPURSE_SHIV:
         primaryEffectValue = (20 + GET_SCALING(caster, mastery) * 0.5) * GetDamageMult(caster) * CalculateEffectAmplification(caster, true);
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " cuts ");
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, ", applying ");
@@ -3601,7 +3615,10 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         message = CombineStrings(message, targets[0]->baseStats.name);
         message = CombineStrings(message, " to the head, dealing ");
         message = CombineStrings(message, strnum);
-        message = CombineStrings(message, " damage and applying 300 Confusion.");
+        message = CombineStrings(message, " damage and applying ");
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], 300, false));
+        message = CombineStrings(message, strnum);
+        message = CombineStrings(message, " Confusion.");
         AddMessageToFeed(message);
         AddCreatureToFlicker(targets[0]);
         ApplyStatusEffect(targets[0], SE_CONFUSION, 300,false);
@@ -3716,7 +3733,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         message = CombineStrings(message, ", dealing ");
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " damage and applying ");
-        sprintf(strnum, "%d", iceElemShardsExhaustion);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], iceElemShardsExhaustion, false));
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Exhaustion.");
         AddMessageToFeed(message);
@@ -3835,12 +3852,15 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         break;
     case AB_FROG_FLY_STINK:
         primaryEffectValue = (50 + GET_SCALING(caster, mastery) * 0.3);
-        sprintf(strnum, "%d", primaryEffectValue);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], primaryEffectValue, false));
         message = CombineStrings((*caster).baseStats.name, " emits a most foul odour, applying ");
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Exhaustion to ");
         message = CombineStrings(message, targets[0]->baseStats.name);
-        message = CombineStrings(message, " and raises their target priority by half that much.");
+        sprintf(strnum, "%d", primaryEffectValue/2);
+        message = CombineStrings(message, " and raises their target priority by ");
+        message = CombineStrings(message, strnum);
+        message = CombineStrings(message, ".");
         AddMessageToFeed(message);
 
         AddCreatureToFlicker(targets[0]);
@@ -3854,7 +3874,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " damage to ");
         message = CombineStrings(message, targets[0]->baseStats.name);
-        message = CombineStrings(message, " and becoming untargetable for 200 moments.");
+        message = CombineStrings(message, " and becoming Untargetable for 200 moments.");
         AddMessageToFeed(message);
         for (int i = 0; i < numberOfTargets; i++)
         {
@@ -4123,7 +4143,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         message = CombineStrings(message, ", dealing ");
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " damage and applying ");
-        sprintf(strnum, "%d", ChaosBoltConfusion);
+        sprintf(strnum, "%d", CalculateStatusEffectValue(targets[0], ChaosBoltConfusion, false));
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Confusion.");
         AddMessageToFeed(message);

@@ -10,6 +10,7 @@ Color color_darkgray = DARKGRAY;
 Color color_yellow = YELLOW;
 Color color_gold = GOLD;
 Color color_orange = ORANGE;
+Color color_pink = PINK;
 Color color_red = RED;
 Color color_maroon = MAROON;
 Color color_green = GREEN;
@@ -36,6 +37,7 @@ Color *darkgray = &color_darkgray;
 Color *yellow = &color_yellow;
 Color *gold = &color_gold;
 Color *orange = &color_orange;
+Color *pink = &color_pink;
 Color *red = &color_red;
 Color *maroon = &color_maroon;
 Color *green = &color_green;
@@ -68,6 +70,7 @@ void set_palette(int palette_index)
     color_yellow =      use_palette.yellow;
     color_gold =        use_palette.gold;
     color_orange =      use_palette.orange;
+    color_pink =        use_palette.pink;
     color_red =         use_palette.red;
     color_maroon =      use_palette.maroon;
     color_green =       use_palette.green;
@@ -103,6 +106,7 @@ Palette_Values get_palette(int palette_index)
         CLITERAL(Color){221,207,153,255},// YELLOW,
         CLITERAL(Color){204,168,123,255},// GOLD
         CLITERAL(Color){185,122,96,255},//ORANGE,
+        CLITERAL(Color){119,66,81,255},//PINK,
         CLITERAL(Color){156,82,78,255},// RED,
         CLITERAL(Color){119,66,81,255},// MAROON,
         CLITERAL(Color){142,159,125,255},//GREEN,
@@ -131,7 +135,8 @@ Palette_Values get_palette(int palette_index)
         CLITERAL(Color){255,192,115,255},// YELLOW,
         CLITERAL(Color){255,128,0,255},// GOLD
         CLITERAL(Color){221,89,40,255},//ORANGE,
-        CLITERAL(Color){173,47,23,255},// RED,
+        CLITERAL(Color){197,110,212,255},//PINK
+        CLITERAL(Color){173,47,23,255},//RED
         CLITERAL(Color){173,47,23,255},// MAROON,
         CLITERAL(Color){0,79,77,255},//GREEN,
         CLITERAL(Color){0,148,121,255},//LIME,
@@ -187,6 +192,7 @@ Palette_Values get_palette(int palette_index)
         CLITERAL(Color){240,255,0,255},// YELLOW,
         CLITERAL(Color){255,233,0,255},// GOLD
         CLITERAL(Color){255,185,0,255},//ORANGE,
+        CLITERAL(Color){255,90,255,255},//PINK,
         CLITERAL(Color){255,0,100,255},// RED,
         CLITERAL(Color){237,33,0,255},// MAROON,
         CLITERAL(Color){0,237,99,255},//GREEN,
@@ -243,6 +249,7 @@ Palette_Values get_palette(int palette_index)
         CLITERAL(Color){255,243,165,255},// YELLOW,
         CLITERAL(Color){255,223,95,255},// ORANGE
         CLITERAL(Color){255,192,82,255},//ORANGE,
+        CLITERAL(Color){237,149,255,255},//PINK,
         CLITERAL(Color){237,35,110,255},// RED,
         CLITERAL(Color){173,36,83,255},// MAROON,
         CLITERAL(Color){106,212,85,255},//GREEN,
@@ -299,6 +306,7 @@ Palette_Values get_palette(int palette_index)
         CLITERAL(Color){255,250,51,255},// YELLOW,
         CLITERAL(Color){255,168,36,255},// GOLD,
         CLITERAL(Color){223,95,0,255},// ORANGE,
+        CLITERAL(Color){240,255,51,255},//PINK,
         CLITERAL(Color){34,255,106,255},// RED,
         CLITERAL(Color){0,196,122,255},// MAROON,
         CLITERAL(Color){149,255,70,255},//GREEN,
@@ -319,6 +327,35 @@ Palette_Values get_palette(int palette_index)
         CLITERAL(Color){249,255,168,255},//RAYWHITE
     };break;
 
+    case CS_ELDRITCH_DREAMER:
+    return (Palette_Values){
+        CLITERAL(Color){160,146,181,255},// LIGHTGRAY,
+        CLITERAL(Color){64,83,121,255},// GRAY,
+        CLITERAL(Color){36,55,60,255},// DARKGRAY,
+        CLITERAL(Color){255,165,31,255},// YELLOW,
+        CLITERAL(Color){255,110,0,255},// GOLD,
+        CLITERAL(Color){255,87,117,255},// ORANGE,
+        CLITERAL(Color){255,170,240,255},//PINK,
+        CLITERAL(Color){255,0,127,255},// RED,
+        CLITERAL(Color){197,0,122,255},// MAROON,
+        CLITERAL(Color){0,201,138,255},//GREEN,
+        CLITERAL(Color){0,255,157,255},//LIME,
+        CLITERAL(Color){0,163,130,255},//DARKGREEN,
+        CLITERAL(Color){142,220,190,255},//SKYBLUE,
+        CLITERAL(Color){77,154,130,255},//BLUE,
+        CLITERAL(Color){54,113,100,255},//DARKBLUE,
+        CLITERAL(Color){207,0,161,255},//PURPLE,
+        CLITERAL(Color){250,47,175,255},//VIOLET,
+        CLITERAL(Color){160,0,147,255},//DARKPURPLE,
+        CLITERAL(Color){255,214,148,255},//BEIGE,
+        CLITERAL(Color){237,166,48,255},//BROWN,
+        CLITERAL(Color){214,113,0,255},//DARKBROWN,
+        CLITERAL(Color){255,255,255,255},// WHITE,
+        CLITERAL(Color){0,0,0,255},// BLACK,
+        CLITERAL(Color){255,118,204,255},//MAGENTA,
+        CLITERAL(Color){255,248,217,255},//RAYWHITE
+    };break;
+
     default: // DEFAULT
     return (Palette_Values){
         LIGHTGRAY,
@@ -327,6 +364,7 @@ Palette_Values get_palette(int palette_index)
         YELLOW,
         GOLD,
         ORANGE,
+        PINK,
         RED,
         MAROON,
         GREEN,
