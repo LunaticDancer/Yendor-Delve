@@ -525,14 +525,14 @@ void HandleStartOfCombatEffects(CreatureStats* c)
 
             case LE_ONENC_MSAGE_BLOOD_TASTER:
             bool has_blood = false;
-            for (int i = 0; i < INVENTORY_SIZE; i++)
+            for (int j = 0; j < INVENTORY_SIZE; j++)
             {
-		        if (appState.stateData.gameState.inventory[i].itemId != ITEM_MANRAT_BLOOD)
+		        if (appState.stateData.gameState.inventory[j].itemId != ITEM_MANRAT_BLOOD)
 			        continue;
                 has_blood = true;
 		        return;
 	        }
-            if has_blood == true
+            if (has_blood == true)
             {
                 message = CombineStrings(c->baseStats.name, " smells blood on the party's weapons.");
                 AddMessageToFeed(message);
@@ -610,8 +610,9 @@ void HandleOnDeathEffects(CreatureStats *c)
                 AddMessageToFeed(message);
             break;
             case LE_ONDTH_MANRAT:
+            Item blood = InitItem(ITEM_MANRAT_BLOOD);
             bool hasAllies = false;
-            AddItemToInventory(ITEM_MANRAT_BLOOD);
+            AddItemToInventory(blood);
             for(int j = 0; j < 3; j++)
             {
                 if(appState.stateData.gameState.stateData.battleState.enemies[j].stats.baseStats.currentHealth < 1) continue;
