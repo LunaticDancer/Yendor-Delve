@@ -39,6 +39,7 @@ typedef enum ENEMY_ID
     EN_TUNNEL_WYRM,
     EN_SNAPTRAP,
     EN_TRAPPER,
+    EN_MANRAT_SAGE,
 } ENEMY_ID;
 
 typedef enum TARGETTING_TYPE

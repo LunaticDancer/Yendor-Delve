@@ -10,7 +10,7 @@ ENCOUNTER_ID bossPoolTier1[5];
 ENCOUNTER_ID bossPoolTier2[1];
 
 ENCOUNTER_ID encounterPoolTier1[11];
-ENCOUNTER_ID encounterPoolTier2[6];
+ENCOUNTER_ID encounterPoolTier2[7];
 ENCOUNTER_ID encounterPoolTier3[4];
 
 ITEM_ID itemPoolTier1[ITEM_POOL_TIER_ONE_SIZE];
@@ -158,6 +158,7 @@ void InitEncounterPools()
     encounterPoolTier2[3] = ENC_MIMIC;
     encounterPoolTier2[4] = ENC_TUNNEL_WYRMS;
     encounterPoolTier2[5] = ENC_TRAPPER;
+    encounterPoolTier2[6] = ENC_MANRAT_SAGE;
 }
 
 void InitItemPools()
@@ -494,6 +495,19 @@ Encounter GetEncounterData(ENCOUNTER_ID id)
                 darkgreen,
                 "A figure moves in the corner of your eye. A sweet scent fills the air.",
                 {EN_TRAPPER, EN_NONE, EN_SNAPTRAP},
+                false,
+            };
+        case ENC_MANRAT_SAGE:
+            return (Encounter)
+            {
+                id,
+                "Manrat Sage",
+                "\0",
+                TL_PHOLIDIA,
+                (Vector2){0, 2},
+                gray,
+                "Backed by a number of tents, a figure quietly stands in your way.",
+                {EN_MANRAT, EN_MANRAT_SAGE, EN_MANRAT},
                 false,
             };
         default:
