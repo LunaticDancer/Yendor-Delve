@@ -1236,7 +1236,7 @@ Item InitItem(ITEM_ID id)
             id,
             "Manrat Blood",
             TL_JTAD,
-            (vector2){0,0},
+            (Vector2){0,0},
             gray,
             ES_KEY,
             CreateEmptyStatBonuses(),
