@@ -183,7 +183,7 @@ void TransitionToBattle()
 	appState.stateData.gameState.stateData.battleState.enemies[2] = InitEnemyData(encounter.enemies[2]);
 	for(int i = 0; i < 3; i++)
 	{
-		appState.stateData.gameState.stateData.battleState.enemies[i].stats.encounterStats.mastery += (appState.stateData.gameState.floor - 1) * 10;
+		ApplyPerFloorStatBonuses(&appState.stateData.gameState.stateData.battleState.enemies[i], appState.stateData.gameState.floor % 8);
 	}
 
 	appState.stateData.gameState.playerTeam[0].stats.encounterStats = CreateEmptyStatBonuses();

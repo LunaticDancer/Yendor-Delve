@@ -160,6 +160,7 @@ void HandleOnDeathEffects(CreatureStats*);
 void HandleOnAbilityEffects(CreatureStats*, ABILITY,CreatureStats **targets, short numberOfTargets);
 void EmptyStatusEffects(CreatureStats*);
 void ApplyStatusEffect(CreatureStats*, STATUS_EFFECT, short,bool);
+short CalculateStatusEffectValue(CreatureStats*, short,bool);
 void ResetTurnClock(CreatureStats*);
 short CalculateNextTurnTicks(CreatureStats* _creature);
 short CalculateDamage(int baseDamage, CreatureStats* target);
