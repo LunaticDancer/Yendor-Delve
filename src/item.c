@@ -1230,5 +1230,17 @@ Item InitItem(ITEM_ID id)
         result.statBonuses.critBonus = 100;
         result.statBonuses.mastery = 100;
         return result;
+
+        case ITEM_MANRAT_BLOOD:
+        result = (item){
+        id,
+        "Manrat Blood",
+        TL_JTAD,
+        (vector2){0,0},
+        gray,
+        ES_KEY,
+        CreateEmptyStatBonuses(),
+        LE_NONE,
+        };
     }
 }

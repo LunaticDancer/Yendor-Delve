@@ -1389,7 +1389,7 @@ Enemy InitEnemyData(ENEMY_ID id)
                 .lingeringEffects = {},
                 .abilities = InitAbilities((ABILITY[]){AB_MSAGE_STALWART, AB_MSAGE_PUNISH, AB_MSAGE_REINFORCEMENTS, AB_WAIT}, 4),
                 .abilityCount = 4,
-                .creatureEffect = LE_NONE,
+                .creatureEffect = LE_ONENC_MSAGE_BLOOD_TASTER,
             },
             TG_WEIGHTED_RANDOM,
             {.mastery = 10, .defense = 15,},

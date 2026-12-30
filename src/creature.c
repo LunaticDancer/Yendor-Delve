@@ -522,6 +522,23 @@ void HandleStartOfCombatEffects(CreatureStats* c)
             case LE_ONENC_SOFUS_ITEM:
             appState.stateData.gameState.karmicBalance -= 1;
             break;
+
+            case LE_ONENC_MSAGE_BLOOD_TASTER:
+            bool has_blood = false;
+            for (int i = 0; i < INVENTORY_SIZE; i++)
+            {
+		        if (appState.stateData.gameState.inventory[i].itemId != ITEM_MANRAT_BLOOD)
+			        continue;
+                has_blood = true;
+		        return;
+	        }
+            if has_blood == true
+            {
+                message = CombineStrings(c->baseStats.name, " smells blood on the party's weapons.");
+                AddMessageToFeed(message);
+                ApplyStatusEffect(c, SE_BERSERK, 50, false);
+            }
+            break;
         }
     }
 }
@@ -594,6 +611,7 @@ void HandleOnDeathEffects(CreatureStats *c)
             break;
             case LE_ONDTH_MANRAT:
             bool hasAllies = false;
+            AddItemToInventory(ITEM_MANRAT_BLOOD);
             for(int j = 0; j < 3; j++)
             {
                 if(appState.stateData.gameState.stateData.battleState.enemies[j].stats.baseStats.currentHealth < 1) continue;

@@ -12,6 +12,7 @@ typedef enum EQUIPMENT_SLOT
     ES_TORSO,
     ES_LEGS,
     ES_WEAPON,
+    ES_KEY,
 } EQUIPMENT_SLOT;
 
 typedef enum ITEM_ID
@@ -86,6 +87,8 @@ typedef enum ITEM_ID
     ITEM_IRON_KISS,
     ITEM_WARPICK,
     ITEM_KNIFE_OF_EVIL,
+    // key
+    ITEM_MANRAT_BLOOD,
 } ITEM_ID;
 
 typedef struct Item
